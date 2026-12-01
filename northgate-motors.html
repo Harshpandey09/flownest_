@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northgate Motors – Showroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff2;--floor:#d3d9de;--ink:#161b22;--mute:#566170;--line:#b9c1c9;--btn:#161b22;--btnt:#fff;--paint:#c1272d;--glow:rgba(255,255,255,.9);
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--floor:#1a222b;--ink:#eef1f4;--mute:#97a3b1;--line:#2c3744;--btn:#eef1f4;--btnt:#10151b;--glow:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{--bg:#10151b;--floor:#1a222b;--ink:#eef1f4;--mute:#97a3b1;--line:#2c3744;--btn:#eef1f4;--btnt:#10151b;--glow:rgba(255,255,255,.14)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:"Unbounded","Arial Black",sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px)}
+header .logo{font:600 15px "Unbounded",sans-serif;text-decoration:none}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.stage{position:relative;padding:0 clamp(18px,5vw,64px);overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 60% 62%,var(--glow),transparent 70%),radial-gradient(45% 30% at 62% 92%,color-mix(in srgb,var(--paint) 35%,transparent),transparent 75%);transition:background .6s}
+.stage>*{position:relative}
+.title{padding-top:clamp(10px,4vw,48px)}
+.title h1{font-size:clamp(34px,7.4vw,104px);line-height:1;max-width:14ch}
+.title p{color:var(--mute);max-width:44ch;margin:18px 0 0}
+.title .meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:22px}
+.meta b{display:block;font:600 22px "Unbounded",sans-serif}.meta span{font-size:14px;color:var(--mute)}
+.swap{transition:opacity .25s,transform .25s}.swap.out{opacity:0;transform:translateY(8px)}
+.carwrap{margin:-2vw -3vw 0 auto;width:min(980px,100%);animation:drive 2.4s cubic-bezier(.16,.8,.24,1) both}
+@keyframes drive{from{transform:translateX(-110%)}to{transform:none}}
+#car{width:100%;display:block;overflow:visible}
+#stance{transform-origin:50% 100%;transform-box:fill-box;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+#body{fill:var(--paint);transition:fill .6s}
+.spin{transform-box:fill-box;transform-origin:center;animation:roll 2.4s cubic-bezier(.16,.8,.24,1) both}
+@keyframes roll{from{transform:rotate(-900deg)}to{transform:none}}
+#beam{opacity:0;animation:beam .9s 2.2s forwards}
+@keyframes beam{to{opacity:1}}
+.shadow{fill:#000;opacity:.35;filter:blur(10px)}
+.swatches{display:flex;gap:12px;align-items:center;padding:6px 0 38px}
+.swatches span{font-size:14px;color:var(--mute);margin-right:6px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px var(--line);padding:0}
+.sw[aria-pressed="true"]{border-color:var(--bg);box-shadow:0 0 0 3px var(--ink)}
+section{padding:clamp(48px,8vw,110px) clamp(18px,5vw,64px)}
+h2{font-size:clamp(26px,4vw,48px);max-width:18ch}
+.lead{color:var(--mute);max-width:52ch;margin:14px 0 40px}
+.row{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:20px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:26px 0;cursor:pointer;transition:padding .3s,background .3s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover,.row[aria-pressed="true"]{padding-left:18px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.row h3{font-size:clamp(20px,2.6vw,32px)}
+.row small{display:block;color:var(--mute);font-size:14px}
+.row .tag{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:4px 14px}
+.row[aria-pressed="true"] .tag{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.book{background:var(--floor);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px)}
+.book h2{max-width:12ch}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:18px}
+button.go{font:600 15px "Unbounded",sans-serif;background:var(--btn);color:var(--btnt);border:0;border-radius:99px;padding:16px 30px;cursor:pointer;transition:transform .2s}
+button.go:hover{transform:translateY(-2px)}
+#msg{margin:18px 0 0;min-height:26px}
+footer{padding:36px clamp(18px,5vw,64px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+@media(max-width:760px){nav{display:none}.row{grid-template-columns:1fr auto}.row .c2,.row .c3{display:none}.book{grid-template-columns:1fr}.carwrap{margin-right:-6vw}}
+@media(prefers-reduced-motion:reduce){.carwrap,.spin,#beam{animation:none}#beam{opacity:1}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top">Northgate Motors</a><nav><a href="#lineup">Lineup</a><a href="#drive">Book a test drive</a><a href="#visit">Visit</a></nav></header>
+
+<main id="top">
+<div class="stage">
+  <div class="title swap" id="info">
+    <h1 id="mName">Aero GT</h1>
+    <p id="mBlurb">A low two-door coupe tuned for long, fast roads. See it under the lights, then take it out.</p>
+    <div class="meta"><div><b id="mPower">430 hp</b><span>Power</span></div><div><b id="mAccel">3.9 s</b><span>0–100 km/h</span></div><div><b id="mPrice">$78,900</b><span>Starting price</span></div></div>
+  </div>
+  <div class="carwrap">
+    <svg id="car" viewBox="0 0 800 270" role="img" aria-label="Side view of the selected car">
+      <ellipse class="shadow" cx="400" cy="246" rx="360" ry="14"/>
+      <g id="beam"><defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M742 150 L800 120 L800 190 Z" fill="url(#bg)"/></g>
+      <g id="stance">
+        <path id="body" d="M52 196 L52 164 Q60 142 128 134 L246 122 Q298 70 382 62 L520 62 Q582 66 622 114 L700 126 Q748 134 750 168 L750 196 Z"/>
+        <path d="M262 122 Q304 80 386 72 L440 72 L440 122 Z M458 72 L516 72 Q566 76 598 120 L458 120 Z" fill="#0d141b" opacity=".82"/>
+        <path d="M52 176 L750 176" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+        <rect x="728" y="148" width="22" height="9" rx="4" fill="#fff6d6"/>
+        <rect x="52" y="148" width="14" height="9" rx="3" fill="#ff4b4b"/>
+        <rect x="446" y="136" width="26" height="4" rx="2" fill="#000" opacity=".3"/>
+      </g>
+      <g id="wheels">
+        <g><circle cx="190" cy="198" r="54" fill="#0d141b"/><g class="spin"><circle cx="190" cy="198" r="40" fill="#141c25" stroke="#8d99a6" stroke-width="3"/><path d="M190 164V232M156 198H224M166 174L214 222M214 174L166 222" stroke="#8d99a6" stroke-width="4"/></g></g>
+        <g><circle cx="612" cy="198" r="54" fill="#0d141b"/><g class="spin"><circle cx="612" cy="198" r="40" fill="#141c25" stroke="#8d99a6" stroke-width="3"/><path d="M612 164V232M578 198H646M588 174L636 222M636 174L588 222" stroke="#8d99a6" stroke-width="4"/></g></g>
+      </g>
+    </svg>
+  </div>
+  <div class="swatches" role="group" aria-label="Paint colour"><span>Paint</span>
+    <button class="sw" style="--c:#c1272d" data-c="#c1272d" aria-label="Signal red" aria-pressed="true"></button>
+    <button class="sw" style="--c:#1f5f8b" data-c="#1f5f8b" aria-label="Marine blue" aria-pressed="false"></button>
+    <button class="sw" style="--c:#2f3640" data-c="#2f3640" aria-label="Tarmac grey" aria-pressed="false"></button>
+    <button class="sw" style="--c:#e3ded4" data-c="#e3ded4" aria-label="Pearl white" aria-pressed="false"></button>
+  </div>
+</div>
+
+<section id="lineup">
+  <h2>Four cars on the floor right now</h2>
+  <p class="lead">Select a model to bring it onto the stage above.</p>
+  <div id="list"></div>
+</section>
+
+<section class="book" id="drive">
+  <div><h2>Book a test drive</h2><p class="lead" style="margin-bottom:0">Forty-five minutes behind the wheel, no sales pitch in the passenger seat.</p></div>
+  <div>
+    <label for="fName">Your name</label><input id="fName" autocomplete="name">
+    <label for="fMail">Email</label><input id="fMail" type="email" autocomplete="email">
+    <label for="fModel">Model</label><select id="fModel"></select>
+    <label for="fDate">Preferred day</label><input id="fDate" type="date">
+    <button class="go" id="send" type="button">Request test drive</button>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer id="visit"><div>Northgate Motors · 14 Foundry Road · Open daily 9:00–19:00</div><div>hello@northgatemotors.example</div></footer>
+
+<script>
+const M=[
+ {n:"Aero GT",t:"Coupe",p:"430 hp",a:"3.9 s",$:"$78,900",s:.86,b:"A low two-door coupe tuned for long, fast roads. See it under the lights, then take it out."},
+ {n:"Corso",t:"Sedan",p:"280 hp",a:"6.1 s",$:"$52,400",s:1,b:"A quiet four-door sedan with a deep boot and a cabin that stays calm at motorway speed."},
+ {n:"Ridge",t:"SUV",p:"340 hp",a:"6.8 s",$:"$61,750",s:1.14,b:"Seven seats, a high driving position and all-wheel drive for bad weather and long trips."},
+ {n:"Volt 4",t:"Electric hatch",p:"215 hp",a:"7.4 s",$:"$38,500",s:.95,b:"A compact electric hatchback with 420 km of range and a charging stop that fits a coffee."}
+];
+const $=id=>document.getElementById(id);
+const list=$("list"),sel=$("fModel");
+M.forEach((m,i)=>{
+ const r=document.createElement("button");r.className="row";r.setAttribute("aria-pressed",i==0);
+ r.innerHTML=`<div><h3>${m.n}</h3><small>${m.t}</small></div><div class="c2">${m.p}<small>Power</small></div><div class="c3">${m.$}<small>Starting price</small></div><span class="tag">${i==0?"On stage":"Show"}</span>`;
+ r.onclick=()=>pick(i);list.appendChild(r);
+ sel.add(new Option(m.n+" – "+m.t,m.n));
+});
+function pick(i){
+ const m=M[i],info=$("info");
+ info.classList.add("out");
+ setTimeout(()=>{
+  $("mName").textContent=m.n;$("mBlurb").textContent=m.b;$("mPower").textContent=m.p;$("mAccel").textContent=m.a;$("mPrice").textContent=m.$;
+  info.classList.remove("out");
+ },250);
+ $("stance").style.transform=`scaleY(${m.s})`;
+ [...list.children].forEach((r,j)=>{r.setAttribute("aria-pressed",j==i);r.querySelector(".tag").textContent=j==i?"On stage":"Show"});
+ sel.selectedIndex=i;
+ if(innerWidth<900)document.querySelector(".stage").scrollIntoView({behavior:"smooth"});
+}
+document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{
+ document.documentElement.style.setProperty("--paint",b.dataset.c);
+ document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x==b));
+});
+$("stance").style.transform="scaleY(.86)";
+$("fDate").min=new Date().toISOString().slice(0,10);
+$("send").onclick=()=>{
+ const n=$("fName").value.trim(),e=$("fMail").value.trim(),d=$("fDate").value,out=$("msg");
+ if(!n){out.textContent="Enter your name so we can reserve the car.";return}
+ if(!/^\S+@\S+\.\S+$/.test(e)){out.textContent="Enter a valid email address, like name@example.com.";return}
+ if(!d){out.textContent="Choose the day you’d like to come in.";return}
+ out.textContent=`Requested: ${sel.value} on ${new Date(d+"T00:00").toDateString()}. We’ll confirm by email, ${n.split(" ")[0]}.`;
+};
+</script>
+</body>
+</html>
